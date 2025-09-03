@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的起始页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6e9cd2;
+            --background-color: #f5f7fa;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            font-size: 16px;
+        }
+
+        .user-settings {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-settings button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 18px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .user-settings button:hover {
+            color: var(--secondary-color);
+        }
+
+        .time-widget {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .time {
+            font-size: 60px;
+            font-weight: 300;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .date {
+            font-size: 22px;
+            color: #666;
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: var(--card-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .bookmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .bookmark-card {
+            background: var(--card-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bookmark-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .bookmark-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .bookmark-info {
+            flex-grow: 1;
+        }
+
+        .bookmark-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bookmark-url {
+            font-size: 0.85rem;
+            color: #777;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .add-bookmark {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(74, 111, 165, 0.1);
+            border: 2px dashed var(--primary-color);
+        }
+
+        .add-bookmark .bookmark-icon {
+            background: transparent;
+            color: var(--primary-color);
+            margin: 0 auto;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                max-width: none;
+                margin: 10px 0;
+            }
+            
+            .bookmarks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .time {
+                font-size: 40px;
+            }
+            
+            .date {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">我的起始页</div>
+            <div class="search-bar">
+                <input type="text" placeholder="搜索书签或输入网址..." id="search-input">
+            </div>
+            <div class="user-settings">
+                <button id="settings-btn" title="设置"><i class="fas fa-cog"></i></button>
+                <button id="add-btn" title="添加书签"><i class="fas fa-plus"></i></button>
+            </div>
+        </header>
+
+        <div class="time-widget">
+            <div class="time" id="current-time">00:00:00</div>
+            <div class="date" id="current-date">Loading...</div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" data-category="all">所有</button>
+            <button class="category-btn" data-category="work">工作</button>
+            <button class="category-btn" data-category="study">学习</button>
+            <button class="category-btn" data-category="entertainment">娱乐</button>
+            <button class="category-btn" data-category="social">社交</button>
+        </div>
+
+        <div class="bookmarks-grid" id="bookmarks-container">
+            <!-- 书签将通过JavaScript动态添加 -->
+        </div>
+
+        <footer>
+            <p>我的起始页 &copy; 2023 - 使用 Vercel 部署</p>
+        </footer>
+    </div>
+
+    <!-- 添加书签的模态框 -->
+    <div class="modal" id="add-modal">
+        <div class="modal-content">
+            <h2>添加新书签</h2>
+            <div class="form-group">
+                <label for="bookmark-title">网站名称</label>
+                <input type="text" id="bookmark-title" placeholder="例如：Google">
+            </div>
+            <div class="form-group">
+                <label for="bookmark-url">网站地址</label>
+                <input type="text" id="bookmark-url" placeholder="例如：https://www.google.com">
+            </div>
+            <div class="form-group">
+                <label for="bookmark-category">分类</label>
+                <select id="bookmark-category">
+                    <option value="work">工作</option>
+                    <option value="study">学习</option>
+                    <option value="entertainment">娱乐</option>
+                    <option value="social">社交</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bookmark-icon">图标（Font Awesome类名）</label>
+                <input type="text" id="bookmark-icon" placeholder="例如：fab fa-google">
+                <small>查看可用图标：<a href="https://fontawesome.com/icons" target="_blank">Font Awesome</a></small>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancel-add">取消</button>
+                <button class="btn btn-primary" id="save-bookmark">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 示例书签数据
+        let bookmarks = [
+            { id: 1, title: "Google", url: "https://google.com", icon: "fab fa-google", category: "work" },
+            { id: 2, title: "GitHub", url: "https://github.com", icon: "fab fa-github", category: "work" },
+            { id: 3, title: "YouTube", url: "https://youtube.com", icon: "fab fa-youtube", category: "entertainment" },
+            { id: 4, title: "知乎", url: "https://zhihu.com", icon: "fas fa-question-circle", category: "study" },
+            { id: 5, title: "哔哩哔哩", url: "https://bilibili.com", icon: "fas fa-play-circle", category: "entertainment" },
+            { id: 6, title: "淘宝", url: "https://taobao.com", icon: "fas fa-shopping-cart", category: "other" },
+            { id: 7, title: "微信", url: "https://wx.qq.com", icon: "fab fa-weixin", category: "social" },
+            { id: 8, title: "Notion", url: "https://notion.so", icon: "fas fa-sticky-note", category: "work" }
+        ];
+
+        // DOM元素
+        const bookmarksContainer = document.getElementById('bookmarks-container');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const searchInput = document.getElementById('search-input');
+        const addButton = document.getElementById('add-btn');
+        const addModal = document.getElementById('add-modal');
+        const cancelAddButton = document.getElementById('cancel-add');
+        const saveBookmarkButton = document.getElementById('save-bookmark');
+
+        // 初始化
+        function init() {
+            renderBookmarks();
+            updateTime();
+            setInterval(updateTime, 1000);
+            
+            // 从本地存储加载书签
+            const storedBookmarks = localStorage.getItem('bookmarks');
+            if (storedBookmarks) {
+                bookmarks = JSON.parse(storedBookmarks);
+                renderBookmarks();
+            }
+        }
+
+        // 更新时间
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString();
+            document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        // 渲染书签
+        function renderBookmarks(category = 'all', searchQuery = '') {
+            bookmarksContainer.innerHTML = '';
+            
+            let filteredBookmarks = bookmarks;
+            
+            if (category !== 'all') {
+                filteredBookmarks = filteredBookmarks.filter(bookmark => bookmark.category === category);
+            }
+            
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredBookmarks = filteredBookmarks.filter(bookmark => 
+                    bookmark.title.toLowerCase().includes(query) || 
+                    bookmark.url.toLowerCase().includes(query)
+                );
+            }
+            
+            filteredBookmarks.forEach(bookmark => {
+                const card = document.createElement('a');
+                card.href = bookmark.url;
+                card.target = "_blank";
+                card.className = "bookmark-card";
+                card.innerHTML = `
+                    <div class="bookmark-icon">
+                        <i class="${bookmark.icon}"></i>
+                    </div>
+                    <div class="bookmark-info">
+                        <div class="bookmark-title">${bookmark.title}</div>
+                        <div class="bookmark-url">${bookmark.url}</div>
+                    </div>
+                `;
+                bookmarksContainer.appendChild(card);
+            });
+            
+            // 添加"新建书签"卡片
+            const addCard = document.createElement('div');
+            addCard.className = "bookmark-card add-bookmark";
+            addCard.innerHTML = `
+                <div class="bookmark-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+            `;
+            addCard.addEventListener('click', () => {
+                addModal.style.display = 'flex';
+            });
+            bookmarksContainer.appendChild(addCard);
+        }
+
+        // 事件监听器
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelector('.category-btn.active').classList.remove('active');
+                this.classList.add('active');
+                const category = this.getAttribute('data-category');
+                renderBookmarks(category, searchInput.value);
+            });
+        });
+
+        searchInput.addEventListener('input', function() {
+            const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            renderBookmarks(activeCategory, this.value);
+        });
+
+        addButton.addEventListener('click', () => {
+            addModal.style.display = 'flex';
+        });
+
+        cancelAddButton.addEventListener('click', () => {
+            addModal.style.display = 'none';
+        });
+
+        saveBookmarkButton.addEventListener('click', () => {
+            const title = document.getElementById('bookmark-title').value;
+            const url = document.getElementById('bookmark-url').value;
+            const category = document.getElementById('bookmark-category').value;
+            const icon = document.getElementById('bookmark-icon').value;
+            
+            if (title && url) {
+                const newBookmark = {
+                    id: Date.now(), // 使用时间戳作为ID
+                    title,
+                    url: url.includes('://') ? url : 'https://' + url,
+                    icon: icon || 'fas fa-globe',
+                    category
+                };
+                
+                bookmarks.push(newBookmark);
+                localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+                renderBookmarks();
+                addModal.style.display = 'none';
+                
+                // 清空表单
+                document.getElementById('bookmark-title').value = '';
+                document.getElementById('bookmark-url').value = '';
+                document.getElementById('bookmark-icon').value = '';
+            } else {
+                alert('请填写网站名称和地址');
+            }
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === addModal) {
+                addModal.style.display = 'none';
+            }
+        });
+
+        // 搜索功能
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    if (query.includes('.') || query.startsWith('http')) {
+                        window.open(query.includes('://') ? query : 'https://' + query, '_blank');
+                    } else {
+                        window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+                    }
+                    this.value = '';
+                }
+            }
+        });
+
+        // 初始化应用
+        init();
+    </script>
+</body>
+</html>
